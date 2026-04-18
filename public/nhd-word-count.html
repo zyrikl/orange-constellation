@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <title>NHD Word Counter</title>
+    </head>
+    <body>
+        <h1>Paper word counter</h1>
+        <p>Counts words for NHD papers following the guidelines <a href="https://nhd.org/wp-content/uploads/2022/10/NHDRuleBook2020Digital.pdf">here</a></p>
+        <textarea id="paper" placeholder="Paste your paper here..."></textarea>
+        <br />
+        <button id="count">Count</button>
+        <br />
+        <span id="result"></span>
+        <style>
+            #paper {
+                width: 90%;
+                height: 500px;
+                resize: none;
+                font-family: 'Times New Roman', serif;
+                font-size: 12pt;
+                line-height: 2;
+            }
+        </style>
+        <script>
+            const output = (str) => document.getElementById('result').innerHTML = str;
+            function cutChunk(str, startIndex, count) {
+                return str.slice(0, startIndex) + str.slice(startIndex + count);
+            }
+            
+            document.getElementById('count').addEventListener('mousedown', () => {
+                var paperLength = 0;
+                
+                const paper = document.getElementById('paper').value.trim().replaceAll('\n', ' ');
+                
+                var inString = false;
+                var inCite = false;
+                
+                var paperExploded = paper.split('');
+                var index = 0;
+                
+                for (var char of paper) {
+                    if (char === '(' && paper.slice(index-2, index) === '” ' && inCite === false) {
+                        inCite = true;
+                        paperExploded[index] = '';
+                    } else if (char === ')' && inCite === true) {
+                        inCite = false;
+                        paperExploded[index] = '';
+                    } else if (char === '”' && inString === false) {
+                        inString = true;
+                        paperExploded[index] = '';
+                    } else if (char === '”' && inString === true) {
+                        inString = false;
+                        paperExploded[index] = '';
+                    } else if (inCite === true) {
+                        paperExploded[index] = '';
+                    } else if (inString === true) {
+                        paperExploded[index] = '';
+                    }
+                    index++;
+                }
+                
+                var paperCopy = '';
+                for (var i = 0; i < paperExploded.length; i++) {
+                    if (paperExploded[i] === '') {
+                        paperCopy += '';
+                    } else {
+                        paperCopy += paperExploded[i];
+                    }
+                }
+                console.log(paperCopy);
+                
+                for (var word of paperCopy.split(' ')) {
+                    if (word.trim().length !== 0 && word !== '.' && word !== ',') {
+                        paperLength++;
+                    }
+                }
+                
+                output(paperLength);
+            });
+        </script>
+    </body>
+</html>
