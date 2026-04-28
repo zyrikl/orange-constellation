@@ -1,5 +1,19 @@
+const headerElement = document.getElementById("header-bar");
+headerElement.innerHTML = `
+<a href="../"><button class="header-buttons">Home</button></a>
+<a href="../offline-games"><button class="header-buttons">Offline Games</button></a>
+<a href="../emulator-games"><button class="header-buttons">Emulator Games</button></a>
+<a href="../proxies"><button class="header-buttons">Proxies</button></a>
+<a href="../free-web-hosts"><button class="header-buttons">Free Web Hosting</button></a>
+<div id="orange-logo-wrapper">
+    <img src="../favicon.ico" id="orange-logo" alt="Orange Logo" />
+</div>
+`;
+
 const element = document.getElementById("game-container");
-const data = document.getElementById("data-game").textContent.split(',');
+const rawData = document.getElementById("data-game").textContent.trim().split(',');
+console.log(rawData);
+const data = rawData.toSorted();
 
 data.forEach((gameUntrimmed, index) => {
     let game = gameUntrimmed.trim();
