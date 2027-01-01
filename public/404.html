@@ -1,1 +1,41 @@
-Testing 123
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="description" content="The Orange Constellation boasts a wide collection of proxies, games, and other info to prevent boredom at school." />
+		<link rel="icon" href="../favicon.ico" />
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Mozilla+Text:wght@200..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="../css/main.css" />
+		<title>The Orange Constellation Collection</title>
+	</head>
+	<body>
+        <div id="header-bar"></div>
+		<div id="main-section">
+			<h1 id="err-msg">Error 404: Resource Not Found</h1>
+            <h2>404: Resource not found</h2>
+            <p>If you got here through a link on the website, <i>first</i> hard refresh (instructions on homepage), <i>then</i> email me about it.</p>
+            <script>
+                const errmsgel = document.getElementById("err-msg");
+                let errmsgs = [
+                    "Landing failed!",
+                    "Jumped but missed the target.",
+                    "404 is a weird number.",
+                    "Someone stole that page.",
+                    "Page missing! Help me find it!",
+                    "Where's my page?",
+                    "They're digging in the wrong place!",
+                    "No ticket!",
+                    "I can't believe I'm committing an armed robbery for two flashlights.",
+                    "My precioussssssssss",
+                    "The number one rule of thieves is that nothing is too small to steal."
+                ];
+                errmsgel.textContent = errmsgs[Math.floor(Math.random()*errmsgs.length)];
+            </script>
+			<br />
+			<a href="https://zyrikl.github.io" style="text-decoration: none; color: black;">Site created by Charles Wang using Firebase</a>
+		</div>
+        <script src="../js/display.js"></script>
+	</body>
+</html>

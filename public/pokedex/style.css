@@ -1,0 +1,64 @@
+body {
+    max-width: 300px;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+.entry {
+    width: 300px;
+}
+table, th, td {
+    border: 1px solid black;
+}
+table {
+    border-collapse: collapse;
+}
+th, td {
+    padding: 5px;
+}
+input {
+    padding: 5px;
+    border-radius: 10px;
+    width: 250px;
+}
+#movedex {
+    width: 300px;
+    padding: 10px;
+    position: fixed;
+    top: 5px;
+    right: 5px;
+    height: 300px;
+    box-shadow: 1px 1px 3px 2px;
+    overflow-y: scroll;
+    background: white;
+}
+#movedex {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+#movedex::-webkit-scrollbar {
+    display: none;
+}
+#typechart {
+    width: 600px;
+    padding: 10px;
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    height: 350px;
+    box-shadow: 1px 1px 3px 2px;
+    overflow-y: scroll;
+    background: white;
+}
+#typechart-image {
+    width: 600px;
+    height: auto;
+}
+#typechart {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+#typechart::-webkit-scrollbar {
+    display: none;
+}

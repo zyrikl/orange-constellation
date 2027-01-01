@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <title>i know you're using lightspeed</title>
+    </head>
+    <body>
+        <textarea
+            autocorrect="off" 
+            autocapitalize="off" 
+            spellcheck="false" 
+            autocomplete="off"
+            id="text">i know you're using lightspeed</textarea>
+        <div id="darken">
+            <div id="message">
+                <br />
+                <br />
+                <input type="checkbox" name="donotshowagain" id="donotshowagain" />
+                <label for="donotshowagain">do not show again</label>
+                <br />
+                <button id="ok">ok</button>
+            </div>
+        </div>
+        <div id="popup"></div>
+        <style>
+            textarea {
+                color: blue;
+                border: none;
+                font-size: 40pt;
+                width: 100%;
+                height: 500px;
+            }
+            #darken {
+                background: rgba(0, 0, 0, 0.5);
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 4;
+            }
+            #message {
+                background: white;
+                width: 350px;
+                height: 200px;
+                margin-left: calc(50% - 175px - 40px);
+                margin-top: 100px;
+                padding: 40px;
+            }
+            @keyframes fadeColor {
+                0% {
+                    color: rgba(0, 0, 0, 1);
+                }
+                50% {
+                    color: rgba(0, 0, 0, 0.9);
+                }
+                100% {
+                    color: rgba(0, 0, 0, 0);
+                }
+            }
+            #popup {
+                color: white;
+            }
+        </style>
+        <script>
+            if (localStorage.getItem("saved_text") === null) {
+                localStorage.setItem("saved_text", "");
+            }
+            if (localStorage.getItem("showagain") === null) {
+                localStorage.setItem("showagain", "false");
+            }
+            
+            function displayMessage(message) {
+                if (localStorage.getItem("showagain") === "true") {
+                    document.getElementById("darken").style.display = "block";
+                    document.getElementById("message").innerHTML = message + document.getElementById("message").innerHTML;
+                    document.getElementById("ok").addEventListener("mousedown", () => {
+                        document.getElementById("darken").style.display = "none";
+                    });
+                    if (document.getElementById("donotshowagain").checked) {
+                        localStorage.setItem("showagain", "true");
+                    } else {
+                        localStorage.setItem("showagain", "false");
+                    }
+                }
+                
+            }
+            function popup(message) {
+                document.getElementById("popup").textContent = message;
+                document.getElementById("popup").style.color = "white";
+                document.getElementById("popup").style.animation = "fadeColor 1s linear";
+                setTimeout(() => {document.getElementById("popup").style.animation = ""}, 1000);
+            }
+            
+            displayMessage("edit textbox. press ctrl+s (cmd+s for mac) to save changes. roast teachers.");
+            
+            if (localStorage.getItem("saved_text") !== "") {
+                document.getElementById("text").value = localStorage.getItem("saved_text");
+                document.querySelector("title").textContent = localStorage.getItem("saved_text");
+            } else {
+                document.getElementById("text").value = "i know you're using lightspeed";
+            }
+            document.getElementById("text").addEventListener("keydown", (e) => {
+                const isCommandOrControl = e.metaKey || e.ctrlKey;
+                if ((e.metaKey || e.ctrlKey) && e.key === "s") {
+                    e.preventDefault();
+                    document.querySelector("title").textContent = document.getElementById("text").value;
+                    localStorage.setItem("saved_text", document.getElementById("text").value);
+                    popup("saved");
+                }
+            });
+            window.addEventListener('beforeunload', (e) => {
+                e.preventDefault();
+                e.returnValue = '';
+            });
+        </script>
+    </body>
+</html>

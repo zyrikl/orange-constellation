@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <link rel="shortcut icon" type="image/x-icon" href="charizard.png" />
+        <link rel="stylesheet" href="style.css" />
+
+        <!-- To make the databases global variables -->
+        <script src="movedb.js"></script>
+        <script src="pokemondb.js"></script>
+        
+        <title>Pokédex Online</title>
+    </head>
+    <body>
+        <h1>The Charles Pokédex (with Movedex)</h1>
+        <p id="completion"></p>
+        
+        <input 
+            list="pokemon-names" 
+            id="input" 
+            placeholder="Search for Pokémon here..." 
+            autocomplete="off" 
+            autocorrect="off" 
+            autocapitalize="off" 
+            spellcheck="false" 
+            autofocus 
+        />
+        <datalist id="pokemon-names"></datalist>
+        <div id="output"></div>
+
+        <!-- Widget -->
+            <div id="movedex">
+                <h2>Movedex</h2>
+                <p>This dex widget is draggable.</p>
+    
+                <input 
+                    list="move-names" 
+                    id="move-input" 
+                    placeholder="Search for moves here..." 
+                    autocomplete="off" 
+                    autocorrect="off" 
+                    autocapitalize="off" 
+                    spellcheck="false" 
+                />
+                <datalist id="move-names"></datalist>
+                <div id="move-output"></div>
+            </div>
+
+        <!-- Widget -->
+            <div id="typechart">
+                <p>This dex widget is draggable.</p>
+                <img id="typechart-image" src="./img/typechart.png" draggable="false" />
+            </div>
+        
+        <style>
+        </style>
+        <script src="movedex.js"></script>
+        <script src="pokedex.js"></script>
+
+        <!-- Draggable functionality -->
+        <script src="draggable.js"></script>
+    </body>
+</html>

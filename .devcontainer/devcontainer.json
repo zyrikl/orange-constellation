@@ -1,0 +1,4 @@
+{
+  "name": "The Orange Constellation Collection",
+  "postStartCommand": "cd public && python3 -m http.server 3000"
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <link rel="stylesheet" href="./fonts/myriad.css" />
+        <link rel="stylesheet" href="style.css" />
+        <title>macOS Simulator</title>
+    </head>
+    <body>
+        <div id="header-bar">
+            <img src="./icons/apple-logo.svg" class="header-bar-font-size-icon" id="power-logo" />
+            <a id="header-bar-current-window-title" class="header-bar-text">Finder</a>
+            <div id="header-bar-current-window-options">
+                <!-- Template -->
+                <!-- <a class="header-bar-text">File</a> -->
+            </div>
+            <div id="header-bar-info-options">
+                <img src="./icons/wifi-icon.png" class="header-bar-font-size-icon" id="header-bar-wifi-icon" />
+                <a id="header-bar-battery" class="header-bar-text">80%</a>
+                <img src="./icons/battery-icon.png" class="header-bar-font-size-icon" id="header-bar-battery-icon" />
+                <a id="header-bar-date" class="header-bar-text">Tue Apr 1</a>
+                <a id="header-bar-time" class="header-bar-text">9:41 AM</a>
+            </div>
+        </div>
+
+
+        <!-- the different windows -->
+
+        <div id="safari-window" class="macos-default-window">
+            <div id="safari-window-header">
+                <div class="traffic-buttons-container">
+                    <button class="close-button traffic-button">&nbsp;</button>
+                    <button class="minimize-button traffic-button">&nbsp;</button>
+                    <button class="maximize-button traffic-button">&nbsp;</button>
+                </div>
+                <input placeholder="Search or enter website name" />
+            </div>
+            <iframe src="https://google.com/?igu=1" class="safari-website"></iframe>
+        </div>
+        <!-- <div id="textedit-window" class="macos-default-window">
+            <textarea class="textedit-tab"></textarea>
+        </div> -->
+
+        <!-- end of the realm -->
+
+        <div id="dock-bar"></div>
+
+        <script src="draggable.js"></script>
+        <script src="battery.js"></script>
+        <script src="date.js"></script>
+        <script src="menu.js"></script>
+        <script src="window.js"></script>
+        <script src="header-bar.js"></script>
+    </body>
+</html>

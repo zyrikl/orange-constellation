@@ -1,0 +1,125 @@
+body {
+    font-family: 'Myriad Pro Regular';
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    background: url("./img/tahoe-background.jpeg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: 50% 25%;
+}
+#header-bar {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0));
+    font-size: 12pt;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 5px;
+    height: 30px;
+}
+#dock-bar {
+    background: yellow;
+}
+#header-bar-current-window-title {
+    font-family: 'Myriad Pro Bold';
+}
+#header-bar-current-window-options {
+    display: inline-block;
+}
+#header-bar-info-options {
+    float: right;
+}
+#header-bar-wifi-icon {
+    height: 14px;
+    margin-top: 2px;
+    width: auto;
+}
+#header-bar-battery {
+    font-size: 11pt;
+}
+#header-bar-battery-icon {
+    height: 13px;
+    margin-top: 2px;
+    margin-left: 0px;
+    width: auto;
+}
+.header-bar-font-size-icon {
+    height: 18px;
+    width: auto;
+    margin-left: 15px;
+    margin-right: 8px;
+    vertical-align: middle;
+    margin-bottom: 5px;
+    filter: invert(1);
+}
+.header-bar-text {
+    display: inline-block;
+    margin-left: 10px;
+    margin-right: 5px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    color: white;
+}
+
+
+
+/* Standard MacOS windows use 26px border radius */
+.macos-default-window {
+    border-radius: 26px;
+    box-shadow: 5px 5px 20px 5px rgba(0, 0, 0, 0.7);
+}
+
+#safari-window {
+    position: fixed;
+    background: white;
+    width: 850px;
+    height: 500px;
+    top: 30px;
+}
+#safari-window-header {
+    padding: 17px;
+}
+.traffic-button {
+    border-radius: 20px;
+    width: 15px;
+    height: 15px;
+    border: none;
+    margin: 2px;
+}
+.close-button {
+    background: rgba(255, 96, 92, 1);
+    border: 0.5px red solid;
+}
+.minimize-button {
+    background: rgba(255, 189, 68, 1);
+    border: 0.5px goldenrod solid;
+}
+.maximize-button {
+    background: rgba(0, 202, 78, 1);
+    border: 0.5px green solid;
+}
+.safari-website {
+    width: 100%;
+    height: 100%;
+    border: none;
+    /* iframe refuses to cooperate */
+    border-radius: 0px 0px 26px 26px;
+}
+#textedit-window {
+    position: fixed;
+    background: white;
+    width: 300px;
+    height: 200px;
+    padding-top: 40px;
+    top: 30px;
+}
+.textedit-tab {
+    resize: none;
+    width: calc(100% - 10px);
+    height: calc(100% - 10px);
+    margin: 2.5px;
+    /* textarea refuses to cooperate */
+    border-radius: 0px 0px 26px 26px
+}

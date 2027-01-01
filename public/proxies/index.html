@@ -14,23 +14,93 @@
         <div id="header-bar"></div>
 		<div id="main-section">
 			<h1>Proxies and exploits</h1>
-			<p>Unblocked AI models <a href="../ai">here</a>.</p>
-            <ul>
+			<p><b><i>NEW PROXIES AVAILABLE!!! GO TO THE NEWEST PAGES TO GET THEM!!!</i></b></p>
+			<h3>Unblocked AI</h3>
+			<p>Visit <a href="../ai/">https://orange-constellation.web.app/ai</a> (short list, contributors wanted) for unblocked AI in the browser</p>
+			<h3>Calculator exploits</h3>
+			<p>Visit <a href="../calculator-exploits/">https://orange-constellation.web.app/calculator-exploits</a> for calculator exploits and jailbreaks</p>
+			<h3>Web-based OS</h3>
+			<ul>
 				<li>
-					<a href="https://test.mathmasters.courses/">secured v3</a> (recommended)
+					<a href="./nautilus-os/">Nautilus OS</a>
 				</li>
 				<li>
-					<a href="./nautilus-os/" target="_blank">Nautilus OS</a> (broken)
-				</li>
-				<li>
-					<a href="https://waves.lat" target="_blank">https://waves.lat</a> (intrusive ads)
-				</li>
-				<li>
-					<a href="https://proxyorb.com" target="_blank">https://proxyorb.com</a>
+					<a href="../macos-v1/">macOS v1</a>
 				</li>
 			</ul>
+			<h3>Proxy list</h3>
+			<p>Please wait until the proxy list completely loads (when the progress counter stops counting) before scrolling down.</p>
+			<p>Showing page: <b><span id="page-el">?</span></b>/20, displaying <span id="count">???</span> proxies</p>
+			<button id="goback">Back</button>
+			<button id="gonext">Next</button>
+			<ul id="proxy-list"></ul>
+			<script>
+				let current_page = 1;
+				let count = 0;
+				async function getData(url) {
+					count = 0;
+					try {
+						const response = await fetch(url);
+						
+						if (!response.ok) {
+							throw new Error(`HTTP error! Status: ${response.status}`);
+						}
+						
+						const data = await response.text(); 
+						for (let line of data.split('\n')) {
+							document.getElementById("proxy-list").innerHTML += `
+								<li>
+									<a href="${line}" target="_blank">${line}</a>
+								</li>`;
+							count++;
+						}
+						document.getElementById('count').textContent = count;
+					} catch (error) {
+						console.error('Fetch failed:', error); 
+					}
+				}
+				function do_it() {
+					document.getElementById('count').textContent = '???';
+					document.getElementById('page-el').textContent = current_page;
+					document.getElementById("proxy-list").innerHTML = '';
+					getData(`proxies-${current_page-1}.txt`);
+				}
+				function go_back() {
+					if (current_page > 1) {
+						current_page--;
+						do_it();
+					}
+				}
+				function go_next() {
+					if (current_page < 20) {
+						current_page++;
+						do_it();
+					}
+				}
+				do_it();
+
+				document.addEventListener("DOMContentLoaded", () => {
+					document.getElementById('goback').addEventListener('click', go_back);
+					document.getElementById('gonext').addEventListener('click', go_next);
+				});
+			</script>
 			<br />
 			<a href="https://zyrikl.github.io" style="text-decoration: none; color: black;">Site created by Charles Wang using Firebase</a>
+		</div>
+		<div id="ad-wrapper">
+			<div id="ad-section">
+				<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5935464937358010" crossorigin="anonymous"></script>
+				<!-- Orange background ad filler -->
+				<ins class="adsbygoogle"
+					style="display:block"
+					data-ad-client="ca-pub-5935464937358010"
+					data-ad-slot="9517159293"
+					data-ad-format="auto"
+					data-full-width-responsive="true"></ins>
+				<script>
+					(adsbygoogle = window.adsbygoogle || []).push({});
+				</script>
+			</div>
 		</div>
 		<script src="../js/display.js"></script>
 	</body>

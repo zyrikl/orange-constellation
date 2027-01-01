@@ -14,15 +14,90 @@
         <div id="header-bar"></div>
 		<div id="main-section">
 			<h1>Emulator Games</h1>
-            <p>An assortment of emulator games ready to play in the browser. Popular titles include the Pokemon series and the Doom series.</p>
+            <p>An assortment of emulator games ready to play in the browser. Popular titles include the Pokemon series and the Mario series.</p>
+			<p>A Pokédex is being actively developed <a href="../pokedex">here</a>.</p>
+			<p><b>Note:</b> NDS games are notoriously resource-heavy. If you suffer from slowdown on any NDS games, change the core to DeSmuMe in Settings icon > Cores > desmume. <i>After you have set the core, you must reload the page.</i> While melonDS provides more accurate emulating and is less glitchy and crash-prone, DeSmuMe is faster and lighter.</p>
+			<p><b>Note:</b> Control options are found at the bottom with the emulator options. In most games, the A button is "continue," the B button is "back," and the start button is "pause." See table below for default emulator settings for commonly used buttons:</p>
+			<style>
+				table {
+					margin-left: 100px;
+					margin-right: auto;
+					border-collapse: collapse;
+					margin-bottom: 20px;
+				}
+				th, td {
+					width: 200px;
+					margin: 0px;
+					padding: 5px;
+				}
+			</style>
+			<table border="1">
+				<tr>
+					<th>Computer key</th>
+					<th>Emulator button</th>
+				</tr>
+				<tr>
+					<td>z (x for N64)</td>
+					<td>A</td>
+				</tr>
+				<tr>
+					<td>x (s for N64)</td>
+					<td>B</td>
+				</tr>
+				<tr>
+					<td>v</td>
+					<td>Select</td>
+				</tr>
+				<tr>
+					<td>Enter (return) key</td>
+					<td>Start</td>
+				</tr>
+				<tr>
+					<td>Arrow keys</td>
+					<td>Direction pad</td>
+				</tr>
+				<tr>
+					<td>t</td>
+					<td>Movement knob UP</td>
+				</tr>
+				<tr>
+					<td>f</td>
+					<td>Movement knob LEFT</td>
+				</tr>
+				<tr>
+					<td>g</td>
+					<td>Movement knob DOWN</td>
+				</tr>
+				<tr>
+					<td>h</td>
+					<td>Movement knob RIGHT</td>
+				</tr>
+			</table>
+			<p>GBA games and NDS games use the direction pad, while N64 games typically use the movement knob for character control. </p>
+			<p style="font-size: 20pt;">Progress to goal: <b><span id="resolution">xx</span></b>/100</p>
 			<div id="game-container"></div>
 			<div id="data-game" style="display: none;">
-				Pokemon Emerald,Pokemon FireRed,Pokemon LeafGreen,Pokemon Platinum,Super Smash Bros,Super Mario 64,Doom 64,Mario Kart DS,Pokemon Crystal,Pokemon Yellow,Pokemon Ruby,Pokemon Sapphire,Pokemon Sword and Shield Ultimate,Pokemon Emerald Crest,Pokemon HeartGold Generations,Pokemon Lazarus
+				Pokemon Emerald,Pokemon FireRed,Pokemon LeafGreen,Pokemon Platinum,Super Smash Bros,Super Mario 64,Doom 64,Mario Kart DS,Pokemon Crystal,Pokemon Yellow,Pokemon Ruby,Pokemon Sapphire,Pokemon Sword and Shield Ultimate,Pokemon Emerald Crest,Pokemon HeartGold Generations,Pokemon Lazarus,Super Mario Bros,The Legend of Zelda: The Minish Cap,Mario Kart 64,Pokemon HeartGold,Pokemon SoulSilver,Pokemon Blue,Pokemon Red,Pokemon Pearl,Pokemon Diamond,Pokemon Gold,Pokemon Silver,Pokemon Black,Pokemon White,Super Mario Bros 2,Super Mario Bros 3,Zelda II: The Adventure of Link,The Legend of Zelda: Link's Awakening,The Legend of Zelda,Super Mario 64 DS,The Legend of Zelda: A Link to the Past & Four Swords,The Legend of Zelda: Majora's Mask,The Legend of Zelda: Ocarina of Time
 			</div>
 			<script src="../js/display.js"></script>
 			<br />
 			<br />
 			<a href="https://zyrikl.github.io" style="text-decoration: none; color: black;">Site created by Charles Wang using Firebase</a>
+		</div>
+		<div id="ad-wrapper">
+			<div id="ad-section">
+				<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5935464937358010" crossorigin="anonymous"></script>
+				<!-- Orange background ad filler -->
+				<ins class="adsbygoogle"
+					style="display:block"
+					data-ad-client="ca-pub-5935464937358010"
+					data-ad-slot="9517159293"
+					data-ad-format="auto"
+					data-full-width-responsive="true"></ins>
+				<script>
+					(adsbygoogle = window.adsbygoogle || []).push({});
+				</script>
+			</div>
 		</div>
 	</body>
 </html>
